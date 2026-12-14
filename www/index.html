@@ -120,7 +120,7 @@ button:focus-visible{outline:2px solid var(--work);outline-offset:2px}
   <div class="in">
     <div class="brand">
       <div><h1>Dienstplan</h1><div class="date" id="date"></div></div>
-      <div class="stand">Stand <span id="stand">02.12.2026</span></div>
+      <div class="stand">Stand <span id="stand">14.12.2026</span></div>
     </div>
     <section id="hero" aria-live="polite"></section>
     <section class="mini" id="mini"></section>
@@ -197,8 +197,28 @@ const PLAN=`01.11.2026 X
 28.12.2026 AG Ausgleich für 19.12.
 29.12.2026 AG Ausgleich für 12.12.
 30.12.2026 AG Ausgleich für 05.12.
-31.12.2026 FTG`;
-const STAND_ISO="2026-12-02";
+31.12.2026 FTG
+04.01.2027 TU
+05.01.2027 TU
+03.03.2027 TU
+25.03.2027 TU
+30.03.2027 TU
+31.03.2027 TU
+01.04.2027 TU
+02.04.2027 TU
+07.05.2027 TU
+28.05.2027 TU
+31.05.2027 TU
+02.08.2027 TU
+03.08.2027 TU
+09.08.2027 TU
+10.08.2027 TU
+11.08.2027 TU
+12.08.2027 TU
+13.08.2027 TU
+12.11.2027 TU
+23.12.2027 TU`;
+const STAND_ISO="2026-12-14";
 const APP_VERSION="202611151456";
 const SITE_URL="https://stefan-33.github.io/stefans-dienste/";
 const KIND={X:["free","Frei"],AG:["free","Ausgleich"],TU:["vac","Urlaub"],FTG:["hol","Feiertag"],K:["free","Frei"]};
@@ -224,7 +244,7 @@ function load(text){
 /* Plan: eingebaute Kopie -> zuletzt geladener Stand -> frisch aus dem Netz */
 const PLAN_URL="https://stefan-33.github.io/stefans-dienste/plan.json";
 function setStand(st){$("stand").textContent=st.replace(/\.\d{4}$/,".")}
-load(PLAN);setStand("02.12.2026");
+load(PLAN);setStand("14.12.2026");
 try{const c=JSON.parse(localStorage.getItem("plan-cache")||"null");if(c&&c.plan&&c.stand>=STAND_ISO){load(c.plan);setStand(c.standText)}}catch(e){}
 async function refresh(){
   try{const r=await fetch(PLAN_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
