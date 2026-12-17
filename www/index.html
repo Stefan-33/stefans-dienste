@@ -19,13 +19,13 @@
 :root{
   --bg:#f3f1ee;--surface:#ffffff;--surface2:#ebe8e3;--line:#e2ded7;--fg:#1b1d22;--muted:#6f6a63;
   --head:#14181f;--headfg:#f6f3ee;--headmuted:#a7a29a;
-  --work:#e8590c;--workdeep:#c2410c;--free:#2f9e44;--vac:#9c36b5;--hol:#c2255c;
+  --work:#e8590c;--workdeep:#c2410c;--free:#2f9e44;--vac:#9c36b5;--hol:#c2255c;--fm:#1c7ed6;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0f1216;--surface:#181c22;--surface2:#21262e;--line:#2a3039;--fg:#eceae6;--muted:#9a958e;
-  --head:#0a0c0f;--work:#ff7a2e;--free:#51cf66;--vac:#cc5de8;--hol:#f06595;color-scheme:dark}}
+  --head:#0a0c0f;--work:#ff7a2e;--free:#51cf66;--vac:#cc5de8;--hol:#f06595;--fm:#4dabf7;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
@@ -104,6 +104,10 @@ button:focus-visible{outline:2px solid var(--work);outline-offset:2px}
 .c.today{box-shadow:inset 0 0 0 2px var(--fg)}
 .c .p{width:calc(100% - 6px);border-radius:5px;text-align:center;font-family:var(--display);font-weight:600;font-size:11.5px;line-height:1.15;padding:2px 0;font-variant-numeric:tabular-nums}
 .c.work .p{background:var(--work);color:#fff}
+.c.fm .p{background:var(--fm)}
+.chip.fm{background:color-mix(in srgb,var(--fm) 15%,transparent);color:var(--fm)}
+.row.fm .tm{color:var(--fm)}
+.hero.fm{background:linear-gradient(135deg,#1c7ed6,#1864ab)}
 .c.free .p{color:var(--free);font-family:var(--body);font-weight:800;font-size:9.5px}
 .c.vac .p{background:var(--vac);color:#fff;font-family:var(--body);font-size:9.5px;font-weight:700}
 .c.hol .p{background:var(--hol);color:#fff;font-family:var(--body);font-size:9.5px;font-weight:700}
@@ -133,7 +137,7 @@ button:focus-visible{outline:2px solid var(--work);outline-offset:2px}
       <button id="b-month" aria-pressed="false">Monat</button>
     </div>
     <main id="main"></main>
-    <div class="legend"><span><i style="background:var(--work)"></i>Dienst</span><span><i style="background:var(--free)"></i>Frei</span><span><i style="background:var(--vac)"></i>Urlaub</span><span><i style="background:var(--hol)"></i>Feiertag</span></div>
+    <div class="legend"><span><i style="background:var(--work)"></i>Dienst</span><span><i style="background:var(--fm)"></i>FM</span><span><i style="background:var(--free)"></i>Frei</span><span><i style="background:var(--vac)"></i>Urlaub</span><span><i style="background:var(--hol)"></i>Feiertag</span></div>
   </div>
 </div>
 <script>
@@ -224,11 +228,39 @@ const PLAN=`01.11.2026 X
 24.01.2027 14:00-00:15 Candlelight Konzertreihe
 25.01.2027 X
 26.01.2027 07:00-17:00
-27.01.2027 07:00-17:00 FM-Team
+27.01.2027 07:00-17:00 FM
 28.01.2027 12:00-20:00 AR-Sitzung der BHM · Aufbau MEDL Wintergrillen
 29.01.2027 AG Ausgleich für 24.01. · Aufbau MEDL Wintergrillen · Dance Ing.
 30.01.2027 18:30-04:00 MEDL Wintergrillen
 31.01.2027 X
+01.02.2027 07:00-16:30 WPK Wirtschaftsprüferkammer · Abbau MEDL Wintergrillen
+02.02.2027 07:00-16:30 FM · WPK Wirtschaftsprüferkammer
+03.02.2027 07:00-16:30 FM · WPK Wirtschaftsprüferkammer
+04.02.2027 07:00-16:30 FM · WPK Wirtschaftsprüferkammer
+05.02.2027 AG Ausgleich für 31.01. · WPK Wirtschaftsprüferkammer
+06.02.2027 X
+07.02.2027 X
+08.02.2027 X
+09.02.2027 08:00-16:30 FM · WPK Wirtschaftsprüferkammer
+10.02.2027 08:00-16:30 FM · WPK Wirtschaftsprüferkammer
+11.02.2027 08:00-16:30 FM · WPK Wirtschaftsprüferkammer
+12.02.2027 08:00-16:30 FM · WPK · Candlelight Konzertreihe
+13.02.2027 X
+14.02.2027 10:30-16:30 Aladin – das Musical · Candlelight Konzertreihe
+15.02.2027 07:00-17:00 Allianz Jahresauftakttagung
+16.02.2027 07:00-17:00
+17.02.2027 AG Ausgleich für 14.02.
+18.02.2027 08:00-17:00 FM · Candlelight Konzertreihe
+19.02.2027 07:00-17:00 Sinfoniekonzert Bergische Symphoniker
+20.02.2027 07:30-16:00 Ballet of Lights · Candlelight Konzertreihe
+21.02.2027 X
+22.02.2027 07:00-13:00 Yonex GmbH
+23.02.2027 07:00-15:00 Yonex GmbH
+24.02.2027 08:00-16:30 FM · Yonex GmbH
+25.02.2027 08:00-16:00 FM · Yonex GmbH
+26.02.2027 AG Ausgleich für 20.02. · Yonex GmbH
+27.02.2027 X
+28.02.2027 07:30-16:00 ShowMust: Das Geschenk · Yonex GmbH
 03.03.2027 TU
 25.03.2027 TU
 30.03.2027 TU
@@ -248,7 +280,7 @@ const PLAN=`01.11.2026 X
 12.11.2027 TU
 23.12.2027 TU`;
 const STAND_ISO="2026-12-17";
-const APP_VERSION="202611151456";
+const APP_VERSION="202612171012";
 const SITE_URL="https://stefan-33.github.io/stefans-dienste/";
 const KIND={X:["free","Frei"],AG:["free","Ausgleich"],TU:["vac","Urlaub"],FTG:["hol","Feiertag"],K:["free","Frei"]};
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
@@ -264,7 +296,9 @@ function load(text){
     const m=l.match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(.*)$/);if(!m)return;
     const k=`${m[3]}-${m[2]}-${m[1]}`;let r=m[4],e={};
     const t=r.match(/^(\d{2}:\d{2})-(\d{2}:\d{2})\s*(.*)$/);
-    if(t)e={kind:"work",s:t[1],e:t[2],note:t[3].replace(/^(Ausgleich[^·]*)·?\s*/,"")};
+    if(t){e={kind:"work",s:t[1],e:t[2],note:t[3].replace(/^(Ausgleich[^·]*)·?\s*/,"")};
+      /* Blau im Dienstplan = Facility Management */
+      if(/(^|·\s*)FM(-Team)?(\s*·|$)/.test(e.note)){e.fm=true;e.note=e.note.replace(/(^|·\s*)FM(-Team)?(\s*·\s*|$)/,"$1").replace(/\s*·\s*$/,"").trim()}}
     else{const c=r.split(/\s+/)[0];const kd=KIND[c]||["free","Frei"];e={kind:kd[0],label:kd[1],code:c};if(c==="AG"){const n=r.slice(2).replace(/^\s*Ausgleich\s*/,"").split("·")[0].trim();if(n)e.note=n}}
     d[k]=e;
   });
@@ -304,7 +338,7 @@ function renderHead(){
   else if(e)st=e.kind==="vac"?"Ganzer Tag frei":e.kind==="hol"?"Feiertag – frei":"Ganzer Tag frei";
   else st="Noch kein Plan";
   const cls=e?e.kind:"none";
-  $("hero").innerHTML=`<div class="hero ${cls}"><div class="k">${k}</div>
+  $("hero").innerHTML=`<div class="hero ${cls} ${e&&e.fm?"fm":""}"><div class="k">${k}</div>
     <div class="big">${esc(label(e))}</div>
     ${e&&e.note?`<div class="ev">${esc(e.kind==="work"?e.note:(e.code==="AG"?"Ausgleich "+e.note:e.note))}</div>`:""}
     <div class="st ${live?"live":""}"><i></i>${esc(st)}</div>
@@ -320,7 +354,7 @@ function renderHead(){
   $("mini").innerHTML=`<div class="m"><div class="k">Morgen · ${WD[d1.getDay()]}</div><div class="v">${esc(label(tm))}</div><div class="s">${tm?(tm.note?esc(tm.note):tm.kind==="work"?"Dienst":"&nbsp;"):"&nbsp;"}</div></div>`+card2;
   $("mini").style.gridTemplateColumns=card2?"1fr 1fr":"1fr";
 }
-function chip(e){if(!e)return"";if(e.kind==="work")return overnight(e)?`<span class="chip work">${e.e==="00:00"?"bis 0 Uhr":"über Nacht"}</span>`:"";
+function chip(e){if(!e)return"";if(e.fm)return`<span class="chip fm">FM</span>`;if(e.kind==="work")return overnight(e)?`<span class="chip work">${e.e==="00:00"?"bis 0 Uhr":"über Nacht"}</span>`:"";
   return e.kind==="free"?"":`<span class="chip ${e.kind}">${esc(e.label)}</span>`}
 function renderList(){
   const t=dayAt(0),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
@@ -332,7 +366,7 @@ function renderList(){
     let rows="";
     for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(ws.getDate()+i);if(d<t)continue;const k=key(d),e=days[k],today=k===key(t);
       const work=e&&e.kind==="work";
-      rows+=`<div class="row ${work?"":"off"} ${today?"today":""}"><div class="d"><b>${d.getDate()}</b><span>${today?"Heute":WD[d.getDay()]}</span></div>
+      rows+=`<div class="row ${work?"":"off"} ${e&&e.fm?"fm":""} ${today?"today":""}"><div class="d"><b>${d.getDate()}</b><span>${today?"Heute":WD[d.getDay()]}</span></div>
         <div style="min-width:0">${work?`<div class="tm">${hm(e.s)} – ${hm(e.e)}</div>${e.note?`<div class="ev">${esc(e.note)}</div>`:""}`:`<div class="lab">${e?(e.code==="AG"&&e.note?"Ausgleich "+esc(e.note):esc(e.label)):"Kein Plan"}</div>`}</div>
         ${chip(e)}</div>`}
     if(rows)html+=`<section class="wk"><h2>${title}<span>${ws.getDate()}.${ws.getMonth()+1}. – ${we.getDate()}.${we.getMonth()+1}.</span></h2><div class="days">${rows}</div></section>`;
@@ -348,7 +382,7 @@ function renderMonths(){
     for(let j=0;j<lead;j++)g+=`<div class="c out"></div>`;
     for(let d=1;d<=dim;d++){const dt=new Date(m.getFullYear(),m.getMonth(),d),k=key(dt),e=days[k];
       const p=!e?"":e.kind==="work"?`${hm(e.s)}<br>${hm(e.e)}`:e.kind==="vac"?"Urlaub":e.kind==="hol"?"Feiert.":e.code==="AG"?"Ausgl.":"frei";
-      g+=`<div class="c ${e?e.kind:""} ${k===key(t)?"today":""}" title="${esc(e?(label(e)+(e.note?" · "+e.note:"")):"")}"><span class="n">${d}</span>${p?`<span class="p">${p}</span>`:""}</div>`}
+      g+=`<div class="c ${e?e.kind:""} ${e&&e.fm?"fm":""} ${k===key(t)?"today":""}" title="${esc(e?(label(e)+(e.note?" · "+e.note:"")):"")}"><span class="n">${d}</span>${p?`<span class="p">${p}</span>`:""}</div>`}
     html+=`<section class="mon"><h2>${MON[m.getMonth()]} ${m.getFullYear()}</h2><div class="grid">${g}</div></section>`;
   }
   return`<div class="months">${html}</div>`;
