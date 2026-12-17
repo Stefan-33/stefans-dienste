@@ -120,7 +120,7 @@ button:focus-visible{outline:2px solid var(--work);outline-offset:2px}
   <div class="in">
     <div class="brand">
       <div><h1>Dienstplan</h1><div class="date" id="date"></div></div>
-      <div class="stand">Stand <span id="stand">14.12.2026</span></div>
+      <div class="stand">Stand <span id="stand">17.12.2026</span></div>
     </div>
     <section id="hero" aria-live="polite"></section>
     <section class="mini" id="mini"></section>
@@ -198,8 +198,37 @@ const PLAN=`01.11.2026 X
 29.12.2026 AG Ausgleich für 12.12.
 30.12.2026 AG Ausgleich für 05.12.
 31.12.2026 FTG
+01.01.2027 FTG
+02.01.2027 11:30-17:30 Folkwang Kammerorchester
+03.01.2027 X
 04.01.2027 TU
 05.01.2027 TU
+06.01.2027 07:00-15:00
+07.01.2027 07:00-15:00
+08.01.2027 AG Ausgleich für 02.01. · Inklusionsveranstaltung
+09.01.2027 10:30-16:30 Candlelight Konzert
+10.01.2027 X
+11.01.2027 07:00-17:00
+12.01.2027 07:00-17:00
+13.01.2027 07:00-17:00
+14.01.2027 X
+15.01.2027 07:00-16:30 Sinfoniekonzert Bundesjugend
+16.01.2027 X
+17.01.2027 07:30-15:00 Ballet of Lights
+18.01.2027 07:00-17:00
+19.01.2027 07:00-13:00
+20.01.2027 11:30-19:30 Balance
+21.01.2027 07:00-17:00
+22.01.2027 AG Ausgleich für 17.01. · MST Betriebsversammlung
+23.01.2027 X
+24.01.2027 14:00-00:15 Candlelight Konzertreihe
+25.01.2027 X
+26.01.2027 07:00-17:00
+27.01.2027 07:00-17:00
+28.01.2027 12:00-20:00 AR-Sitzung der BHM · Aufbau MEDL Wintergrillen
+29.01.2027 AG Ausgleich für 24.01. · Aufbau MEDL Wintergrillen · Dance Ing.
+30.01.2027 18:30-04:00 MEDL Wintergrillen
+31.01.2027 X
 03.03.2027 TU
 25.03.2027 TU
 30.03.2027 TU
@@ -218,7 +247,7 @@ const PLAN=`01.11.2026 X
 13.08.2027 TU
 12.11.2027 TU
 23.12.2027 TU`;
-const STAND_ISO="2026-12-14";
+const STAND_ISO="2026-12-17";
 const APP_VERSION="202611151456";
 const SITE_URL="https://stefan-33.github.io/stefans-dienste/";
 const KIND={X:["free","Frei"],AG:["free","Ausgleich"],TU:["vac","Urlaub"],FTG:["hol","Feiertag"],K:["free","Frei"]};
@@ -244,7 +273,7 @@ function load(text){
 /* Plan: eingebaute Kopie -> zuletzt geladener Stand -> frisch aus dem Netz */
 const PLAN_URL="https://stefan-33.github.io/stefans-dienste/plan.json";
 function setStand(st){$("stand").textContent=st.replace(/\.\d{4}$/,".")}
-load(PLAN);setStand("14.12.2026");
+load(PLAN);setStand("17.12.2026");
 try{const c=JSON.parse(localStorage.getItem("plan-cache")||"null");if(c&&c.plan&&c.stand>=STAND_ISO){load(c.plan);setStand(c.standText)}}catch(e){}
 async function refresh(){
   try{const r=await fetch(PLAN_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
