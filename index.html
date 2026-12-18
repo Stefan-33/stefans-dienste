@@ -124,7 +124,7 @@ button:focus-visible{outline:2px solid var(--work);outline-offset:2px}
   <div class="in">
     <div class="brand">
       <div><h1>Dienstplan</h1><div class="date" id="date"></div></div>
-      <div class="stand">Stand <span id="stand">17.12.2026</span></div>
+      <div class="stand">Stand <span id="stand">18.12.2026</span></div>
     </div>
     <section id="hero" aria-live="polite"></section>
     <section class="mini" id="mini"></section>
@@ -191,7 +191,7 @@ const PLAN=`01.11.2026 X
 18.12.2026 07:00-16:00 Mitsingkonzert · TURCK
 19.12.2026 16:30-01:30 Ute Lemper + Abbau · Candlelight
 20.12.2026 X
-21.12.2026 07:00-17:00
+21.12.2026 07:00-13:00
 22.12.2026 07:00-15:00 Nussknacker
 23.12.2026 TU
 24.12.2026 FTG
@@ -279,7 +279,7 @@ const PLAN=`01.11.2026 X
 13.08.2027 TU
 12.11.2027 TU
 23.12.2027 TU`;
-const STAND_ISO="2026-12-17";
+const STAND_ISO="2026-12-18";
 const APP_VERSION="202612171012";
 const SITE_URL="https://stefan-33.github.io/stefans-dienste/";
 const KIND={X:["free","Frei"],AG:["free","Ausgleich"],TU:["vac","Urlaub"],FTG:["hol","Feiertag"],K:["free","Frei"]};
@@ -307,7 +307,7 @@ function load(text){
 /* Plan: eingebaute Kopie -> zuletzt geladener Stand -> frisch aus dem Netz */
 const PLAN_URL="https://stefan-33.github.io/stefans-dienste/plan.json";
 function setStand(st){$("stand").textContent=st.replace(/\.\d{4}$/,".")}
-load(PLAN);setStand("17.12.2026");
+load(PLAN);setStand("18.12.2026");
 try{const c=JSON.parse(localStorage.getItem("plan-cache")||"null");if(c&&c.plan&&c.stand>=STAND_ISO){load(c.plan);setStand(c.standText)}}catch(e){}
 async function refresh(){
   try{const r=await fetch(PLAN_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
